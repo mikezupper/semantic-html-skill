@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Help Center — Field Guide Support</title>
-  <meta name="description" content="A support page demonstrating script-free interactivity: the search element, exclusive details accordions, declarative popovers, a dialog, and mark.">
-  <link rel="canonical" href="https://html-tags.com/examples/help-center.html">
+  <meta name="description" content="A support page demonstrating script-free interactivity: the search element, exclusive details accordions, declarative popovers, modal and non-modal dialogs, and mark.">
+  <link rel="canonical" href="https://html-tags.com/examples/help-center">
   <script type="application/ld+json">
   { "@context": "https://schema.org", "@type": "FAQPage",
     "mainEntity": [
@@ -32,7 +32,7 @@
       <header>
         <h1>Help Center</h1>
         <p>Everything on this page — the accordion, the definition popovers, the
-        notice — works with <strong>zero JavaScript</strong>.</p>
+        notice, the modal checklist — works with <strong>zero JavaScript</strong>.</p>
       </header>
 
       <search aria-labelledby="search-h">
@@ -105,6 +105,25 @@
           <a href="mailto:support@html-tags.com">support@html-tags.com</a>
         </address>
         <p>We answer within <time datetime="P2D">two business days</time>.</p>
+        <p>
+          <button type="button" commandfor="request-checklist" command="show-modal">What
+          to include in a support request</button>
+        </p>
+        <dialog id="request-checklist" closedby="any" aria-labelledby="request-checklist-h">
+          <h3 id="request-checklist-h">What to include in a support request</h3>
+          <ul>
+            <li>The title of the guide and the section heading.</li>
+            <li>What you expected to read, and what the page says instead.</li>
+            <li>Your browser and its version, if the page rendered oddly.</li>
+          </ul>
+          <p>This is a <em>modal</em> dialog, opened by the button's
+          <code>commandfor</code> and <code>command="show-modal"</code> attributes.
+          <code>closedby="any"</code> lets <kbd>Esc</kbd> or a click outside dismiss
+          it.</p>
+          <p>
+            <button type="button" commandfor="request-checklist" command="close">Close</button>
+          </p>
+        </dialog>
       </section>
     </article>
   </main>
