@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Semantic HTML Vocabulary — A Self-Demonstrating Field Guide</title>
   <meta name="description" content="A single CSS-free page that demonstrates every modern semantic HTML element of 2026 in live use, from landmarks to ruby annotations to declarative popovers.">
-  <link rel="canonical" href="https://html-tags.com/demo.html">
-  <link rel="alternate" hreflang="en" href="https://html-tags.com/demo.html">
-  <link rel="alternate" hreflang="x-default" href="https://html-tags.com/demo.html">
+  <link rel="canonical" href="https://html-tags.com/field-guide">
+  <link rel="alternate" hreflang="en" href="https://html-tags.com/field-guide">
+  <link rel="alternate" hreflang="x-default" href="https://html-tags.com/field-guide">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Semantic HTML Vocabulary — A Field Guide">
   <meta property="og:description" content="Every modern semantic HTML element of 2026, demonstrated live on one CSS-free page.">
-  <meta property="og:url" content="https://html-tags.com/demo.html">
+  <meta property="og:url" content="https://html-tags.com/field-guide">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">
   { "@context": "https://schema.org", "@type": "TechArticle",
     "headline": "The Semantic HTML Vocabulary — A Self-Demonstrating Field Guide",
     "datePublished": "2026-07-22",
+    "dateModified": "2026-12-18",
     "author": { "@type": "Person", "name": "Field Guide Editors" } }
   </script>
 </head>
@@ -62,8 +63,9 @@
           <p>A self-demonstrating field guide — every element on this page is its own example</p>
         </hgroup>
         <p>Published <time datetime="2026-07-22">July 22, 2026</time> ·
+           Updated <time datetime="2026-12-18">December 18, 2026</time> ·
            Reading time <time datetime="PT12M">about 12 minutes</time> ·
-           Filed under <a href="#" rel="tag">HTML</a></p>
+           Filed under <a href="https://html-tags.com/tags/" rel="tag">HTML elements</a></p>
       </header>
 
       <p>This document is written under one rule: <strong>no CSS, no presentational
@@ -250,7 +252,7 @@
             </tr>
             <tr>
               <th scope="row">Modern era (2023–2026)</th>
-              <td><code>search</code>, <code>selectedcontent</code>, <code>geolocation</code>, <code>fencedframe</code></td>
+              <td><code>search</code>, <code>selectedcontent</code>, <code>geolocation</code>, <code>install</code></td>
               <td>4</td>
             </tr>
           </tbody>
@@ -410,7 +412,7 @@
         <h3>Gauges, progress, and results</h3>
         <p>
           <label for="disk">Vocabulary coverage on this page:</label>
-          <meter id="disk" min="0" max="112" low="40" high="90" optimum="112" value="104">104 of 112 elements</meter>
+          <meter id="disk" min="0" max="117" low="40" high="90" optimum="117" value="106">106 of 117 elements used live</meter>
         </p>
         <p>
           <label for="load">Guide completion:</label>
@@ -445,21 +447,52 @@
           dismiss — the browser handles it.</p>
         </div>
 
+        <h3>Declarative hint popover</h3>
+        <p>
+          <button type="button" popovertarget="hint-gloss">What is a hint popover?</button>
+        </p>
+        <div id="hint-gloss" popover="hint">
+          <p>A <code>popover="hint"</code> is for brief, supplementary notes.
+          Opening it does not close the default popover above, if that one is
+          open.</p>
+        </div>
+
         <h3>Non-modal dialog</h3>
         <dialog open>
-          <p>A <code>&lt;dialog open&gt;</code> renders without any script. Modal
-          behavior (<code>showModal()</code>) needs JavaScript, so this one is
-          non-modal.</p>
+          <p>A <code>&lt;dialog open&gt;</code> renders in place without any script,
+          and the button below closes it through
+          <code>&lt;form method="dialog"&gt;</code>.</p>
           <form method="dialog">
             <button>Dismiss</button>
           </form>
+        </dialog>
+
+        <h3>Modal dialog — invoker commands</h3>
+        <p>
+          <button type="button" commandfor="modal-demo" command="show-modal">Open the modal dialog</button>
+        </p>
+        <dialog id="modal-demo" closedby="any" aria-labelledby="modal-demo-h">
+          <h4 id="modal-demo-h">A modal, and still no script</h4>
+          <p>The button that opened this carries <code>commandfor</code> and
+          <code>command="show-modal"</code>, so the browser calls
+          <code>showModal()</code> itself. The rest of the page is inert until you
+          close it. <code>closedby="any"</code> lets <kbd>Esc</kbd> or a click outside
+          dismiss it.</p>
+          <p>
+            <button type="button" commandfor="modal-demo" command="close">Close</button>
+          </p>
         </dialog>
       </section>
 
       <section id="frontier" aria-labelledby="frontier-h">
         <h2 id="frontier-h">Frontier elements — shown as code, not run</h2>
-        <p>Three 2026 elements are experimental (Chromium-first, not Baseline) and
-        require JavaScript, so a static page demonstrates them as listings.</p>
+        <p>Three 2026 elements are not yet Baseline, so a static page demonstrates
+        them as listings. <code>&lt;geolocation&gt;</code> and
+        <code>&lt;install&gt;</code> ship only in Chromium browsers;
+        <code>&lt;selectedcontent&gt;</code> ships in Chromium and Safari but not
+        Firefox, and does nothing without CSS.
+        Support status last checked
+        <time datetime="2026-12-18">December 18, 2026</time>.</p>
 
         <figure>
           <pre><code>&lt;geolocation watch&gt;
@@ -490,21 +523,21 @@
         </figure>
 
         <figure>
-          <pre><code>&lt;fencedframe id="ad-slot" width="640" height="320"
-  title="Advertisement, selected privately"&gt;&lt;/fencedframe&gt;
+          <pre><code>&lt;link rel="manifest" href="/app.webmanifest"&gt;
 
-&lt;script&gt;
-  const config = await navigator.runAdAuction({
-    seller: "https://ssp.example",
-    decisionLogicUrl: "https://ssp.example/decision-logic.js",
-    interestGroupBuyers: ["https://dsp-a.example"],
-    resolveToConfig: true,
-  });
-  document.querySelector("#ad-slot").config = config;
-&lt;/script&gt;</code></pre>
-          <figcaption>Listing 3 — <code>&lt;fencedframe&gt;</code>: the embedder can load
-          the winning ad but can never learn its URL.</figcaption>
+&lt;install&gt;
+  &lt;p&gt;Install this site from your browser's menu
+     (&lt;a href="/install-instructions/"&gt;show me how&lt;/a&gt;).&lt;/p&gt;
+&lt;/install&gt;</code></pre>
+          <figcaption>Listing 3 — <code>&lt;install&gt;</code>: a browser-rendered button
+          that installs the site as an app. The paragraph inside is fallback content,
+          shown only where the element is unsupported.</figcaption>
         </figure>
+
+        <p><strong>Retired:</strong> earlier editions of this guide listed
+        <code>&lt;fencedframe&gt;</code> here. Chrome began removing it in
+        <time datetime="2026-10">October 2026</time> and no other browser ever shipped
+        it, so it now belongs with the deprecated elements.</p>
       </section>
 
       <footer>
@@ -522,11 +555,12 @@
       fragment links like the skip link); <code>&lt;object&gt;</code> and
       <code>&lt;embed&gt;</code> exist for legacy plugin content that
       <code>&lt;iframe&gt;</code>, <code>&lt;video&gt;</code>, and
-      <code>&lt;img&gt;</code> replaced — all omitted by design from a static
-      document. Deprecated elements
+      <code>&lt;img&gt;</code> replaced; and <code>&lt;style&gt;</code> is the one
+      element this guide exists to do without — all omitted by design from a
+      static document. Deprecated elements
       (<code>&lt;center&gt;</code>, <code>&lt;font&gt;</code>,
-      <code>&lt;marquee&gt;</code>…) are absent because they are wrong, not because they
-      are old.</p>
+      <code>&lt;marquee&gt;</code>, <code>&lt;fencedframe&gt;</code>…) are absent
+      because they are wrong, not because they are old.</p>
     </aside>
   </main>
 

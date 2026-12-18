@@ -19,7 +19,7 @@ jobs:
         ports:
           - 8888:8888
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Wait for the checker to come up
         run: |

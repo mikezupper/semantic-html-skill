@@ -7,7 +7,7 @@
 ![W3C Validated](https://img.shields.io/badge/Nu_Checker-0_errors_·_0_warnings-brightgreen?logo=w3c&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-none_by_design-blueviolet)
 ![JavaScript](https://img.shields.io/badge/JavaScript-none_(JSON--LD_only)-yellow)
-![Elements](https://img.shields.io/badge/element_coverage-113%2F113-blue)
+![Elements](https://img.shields.io/badge/element_coverage-117%2F117-blue)
 ![Deprecated elements](https://img.shields.io/badge/deprecated_elements-0-critical)
 ![ARIA](https://img.shields.io/badge/ARIA-native--first-9cf)
 ![WCAG](https://img.shields.io/badge/WCAG-landmarks_·_labels_·_captions-005A9C?logo=w3c&logoColor=white)
@@ -25,10 +25,21 @@
 
 | File | What it is |
 |---|---|
-| [`skills.md`](skills.md) | The agent skill: prime directives, the full element vocabulary with when-to-use tables, page-architecture rules, SEO / ARIA / i18n / performance best practices, frontier-element reference, and a self-review checklist. |
+| [`SKILL.md`](SKILL.md) | The agent skill: prime directives, the full element vocabulary with when-to-use tables, page-architecture rules, SEO / ARIA / i18n / performance best practices, frontier-element reference, and a self-review checklist. |
 | [`demo.html`](demo.html) | A self-demonstrating field guide. One CSS-free page exercising the entire vocabulary live — validates with **zero errors and zero warnings** against the [W3C Nu checker](https://validator.w3.org/nu/). |
 | [`examples/`](examples/) | Eight focused showcases (see below) — each a realistic scenario built around one element cluster, completely CSS-free. All Nu-validated in CI. |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed in each update, and the platform findings that prompted it. |
 | `README.md` | You are here. |
+
+## What's new — December 2026
+
+The skill is re-checked against the live web platform and updated when the platform moves. Highlights of the latest update (full detail, with sources, in [`CHANGELOG.md`](CHANGELOG.md)):
+
+- **`<fencedframe>` is retired.** Chrome began removing it in October 2026; the skill now lists it with the deprecated elements.
+- **`<install>` joins the frontier elements** — a browser-rendered button that installs a web app, alongside `<geolocation>` and `<selectedcontent>`.
+- **Modal dialogs no longer need script.** `commandfor` / `command="show-modal"` and `closedby` are Baseline; the demo and the help-center example now open a real modal with zero JavaScript.
+- **`popover="hint"` is Baseline** and demonstrated live.
+- **Element coverage recounted:** 117 living elements, every one accounted for.
 
 ## The website — html-tags.com
 
@@ -47,7 +58,7 @@ Each example is a realistic page whose *subject matter* forces one family of ele
 | [`terminal-manual.html`](examples/terminal-manual.html) | Unix-style man page for a fictional CLI | `<code>`, nested `<kbd>`, `<samp>`, `<var>`, `<pre>` sessions, options as description lists |
 | [`conference-schedule.html`](examples/conference-schedule.html) | Two-track conference program | Complex tables: `headers`/`id` associations, `rowspan`, `<colgroup>`, `scope`, `<tfoot>`, Event JSON-LD |
 | [`world-poetry.html`](examples/world-poetry.html) | Multilingual poetry anthology | `lang` switches, `dir="rtl"` Arabic, `<ruby>`/`<rt>`/`<rp>` furigana, `<bdi>`, `<bdo>`, locale-aware `<q>`, `translate="no"` |
-| [`help-center.html`](examples/help-center.html) | Product support page | Script-free interactivity: `<search>`, `<details name>` exclusive accordion, declarative `popover`, `<dialog>`, `<mark>`, FAQPage JSON-LD |
+| [`help-center.html`](examples/help-center.html) | Product support page | Script-free interactivity: `<search>`, `<details name>` exclusive accordion, declarative `popover`, modal `<dialog>` via `commandfor`/`command` + `closedby`, non-modal `<dialog open>`, `<mark>`, FAQPage JSON-LD |
 | [`product-order.html`](examples/product-order.html) | Print-edition order form | `<fieldset>`/`<legend>`, typed inputs + `autocomplete`, `<datalist>`, `<optgroup>`, `<meter>`, `<progress>`, `<output for>`, schema.org **microdata** (the attribute-level alternative to JSON-LD) |
 | [`release-notes.html`](examples/release-notes.html) | Software changelog | `<ins>`/`<del>` with `datetime` + `cite`, `<s>` for superseded facts, `<ol reversed>`, nested `<article>`s, `<hgroup>` version headings |
 
@@ -62,11 +73,11 @@ Most HTML written today is `<div>` soup: structure decided by how things should 
 
 This skill takes the constraint to its logical extreme: **no CSS at all**. When there is no stylesheet to lean on, every structural decision must be justified by meaning alone — which is precisely the discipline that makes markup good even when you *do* add styling later. The demo page proves the point: rendered with nothing but the browser's default stylesheet, it is fully navigable, readable, interactive (accordion, popover, dialog — zero script), and translatable.
 
-A second motivation is **coverage**. HTML has ~113 living elements; typical pages use fifteen. The neglected hundred — `<hgroup>`, `<search>`, `<dfn>`, `<samp>`, `<data>`, `<ruby>`, `<bdi>`, `<meter>`, `<output>`, `<menu>` — exist because someone needed exactly that meaning. The skill forces an agent to actively look for them instead of defaulting to the same dozen tags.
+A second motivation is **coverage**. HTML has ~117 living elements; typical pages use fifteen. The neglected hundred — `<hgroup>`, `<search>`, `<dfn>`, `<samp>`, `<data>`, `<ruby>`, `<bdi>`, `<meter>`, `<output>`, `<menu>` — exist because someone needed exactly that meaning. The skill forces an agent to actively look for them instead of defaulting to the same dozen tags.
 
 ## Principles
 
-The skill is built on six prime directives (see [`skills.md`](skills.md) for the full text):
+The skill is built on six prime directives (see [`SKILL.md`](SKILL.md) for the full text):
 
 1. **Meaning over appearance.** Never choose an element for how it renders.
 2. **The element-selection ladder.** Specific element → structural element → `<div>`/`<span>` as a *defect to justify*, not a default.
@@ -86,18 +97,18 @@ Install it as a project or personal skill:
 ```bash
 # Project-scoped
 mkdir -p .claude/skills/semantic-html
-cp skills.md .claude/skills/semantic-html/SKILL.md
+cp SKILL.md .claude/skills/semantic-html/SKILL.md
 
 # Or personal (all projects)
 mkdir -p ~/.claude/skills/semantic-html
-cp skills.md ~/.claude/skills/semantic-html/SKILL.md
+cp SKILL.md ~/.claude/skills/semantic-html/SKILL.md
 ```
 
 The frontmatter `description` triggers automatic loading whenever a task involves creating or modifying static HTML; you can also invoke it explicitly with `/semantic-html`.
 
 ### With any other agent or LLM
 
-`skills.md` is plain Markdown with YAML frontmatter — paste it into a system prompt, attach it as context, or wire it into any framework's instruction slot. It is written as *operating instructions* ("you are building…", "forbidden:", checklists), not as an essay, so it works verbatim.
+`SKILL.md` is plain Markdown with YAML frontmatter — paste it into a system prompt, attach it as context, or wire it into any framework's instruction slot. It is written as *operating instructions* ("you are building…", "forbidden:", checklists), not as an essay, so it works verbatim.
 
 ### As a human reference
 
@@ -126,17 +137,17 @@ curl -s -H "Content-Type: text/html; charset=utf-8" \
 
 **5. Adding CSS later.** The no-CSS constraint is a forcing function, not a religion. Markup produced under this skill is the *ideal* styling target: landmarks and elements give you semantic selectors (`article > header`, `nav[aria-label="Primary"]`), so when you do add a stylesheet you rarely need to touch the HTML — and the page still works perfectly the day the stylesheet fails to load.
 
-**6. Frontier elements.** `<geolocation>`, `<selectedcontent>`, and `<fencedframe>` (experimental, Chromium-first, JS-required) are documented in the skill with working code and feature-detection patterns — reference material for when a project explicitly relaxes the static constraint. The demo shows them as captioned code listings.
+**6. Frontier elements.** `<geolocation>`, `<install>`, and `<selectedcontent>` are not yet Baseline — the first two ship only in Chromium browsers, the third in Chromium and Safari. The skill documents them with working code, fallbacks, and feature-detection patterns: reference material for when a project explicitly relaxes the static constraint. The demo shows them as captioned code listings. A watch list covers what is coming next (`<usermedia>`, `headingoffset`).
 
 ## What "full coverage" means
 
-- **113 / 113** living elements accounted for: used live in the demo, shown as frontier listings, or explicitly justified as omitted (`<base>`, `<template>`, `<slot>`, `<canvas>`, `<noscript>`, `<object>`, `<embed>` — each with its reason in the demo's aside).
+- **117 / 117** living elements accounted for. The count is every element on [MDN's element index](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements) that MDN does not mark deprecated, counting `<h1>`–`<h6>` as six, plus `<svg>` and `<math>`. Of those, **106** are used live in the demo, **3** are shown as frontier listings (`<geolocation>`, `<install>`, `<selectedcontent>`), and **8** are explicitly justified as omitted (`<base>`, `<template>`, `<slot>`, `<canvas>`, `<noscript>`, `<object>`, `<embed>`, `<style>` — each with its reason in the demo's aside).
 - **0** deprecated elements, **0** classes, **0** inline styles, **0** presentational attributes.
 - The only `<script>` on the demo page is `type="application/ld+json"` — data, not behavior.
 
 ## References
 
-The skill's full reference set (MDN element/attribute/content-category references, WHATWG Living Standard, Nu checker, ARIA Authoring Practices Guide, Using ARIA, WebAIM, Schema.org, Google structured-data docs, htmlhead.dev, web.dev Learn HTML, HTMHell, MDN fast-loading guide) is maintained at the bottom of [`skills.md`](skills.md).
+The skill's full reference set (MDN element/attribute/content-category references, WHATWG Living Standard, Nu checker, ARIA Authoring Practices Guide, Using ARIA, WebAIM, Schema.org, Google structured-data docs, htmlhead.dev, web.dev Learn HTML, HTMHell, MDN fast-loading guide) is maintained at the bottom of [`SKILL.md`](SKILL.md).
 
 ## License
 
